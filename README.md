@@ -4,10 +4,10 @@
   <p><strong>Pemutar musik desktop Windows yang ringan, tenang, dan dilengkapi Dynamic Island.</strong></p>
 
   <p>
-    <a href="https://github.com/Kleireez/Kleio/releases/latest">
-      <img src="https://img.shields.io/badge/Download-Windows%20x64-6E2639?style=for-the-badge&logo=windows&logoColor=white" alt="Download Kleio untuk Windows x64" />
+    <a href="https://github.com/Kleireez/Kleio/releases/latest/download/Kleio_0.1.0_x64-setup.exe">
+      <img src="https://img.shields.io/badge/Download-Windows%20x64%20(.exe)-6E2639?style=for-the-badge&logo=windows&logoColor=white" alt="Download Kleio untuk Windows x64" />
     </a>
-    <a href="https://github.com/Kleireez/Kleio/releases/tag/v0.1.0">
+    <a href="https://github.com/Kleireez/Kleio/releases/latest">
       <img src="https://img.shields.io/badge/Release-v0.1.0-23131A?style=for-the-badge" alt="Versi v0.1.0" />
     </a>
   </p>
@@ -17,15 +17,14 @@
 
 ## Tentang Kleio
 
-**Kleio** adalah pemutar musik desktop untuk Windows berbasis **Tauri v2 (Rust)** dan **React**. Dirancang ringan di latar belakang tanpa membawa browser Chromium terpisah, Kleio menggabungkan pustaka lokal, playlist Spotify publik, pencarian YouTube, lirik tersinkronisasi, dan **Dynamic Island** yang selalu mudah dijangkau di atas layar.
+**Kleio** adalah pemutar musik desktop untuk Windows berbasis **Tauri v2 (Rust)** dan **React**. Dirancang ringan di latar belakang tanpa membawa browser Chromium terpisah, Kleio menggabungkan pustaka lokal, playlist Spotify publik & CSV (>100 lagu), pencarian Katalog Musik & YouTube, lirik tersinkronisasi, dan **Dynamic Island** yang selalu mudah dijangkau di atas layar.
 
 ---
 
 ## Unduh & Instal
 
-1. Buka halaman [**GitHub Releases**](https://github.com/Kleireez/Kleio/releases/latest).
-2. Unduh file installer **`Kleio_0.1.0_x64-setup.exe`** (Windows 10 / 11 64-bit).
-3. Jalankan installer dan ikuti langkah hingga selesai. Semua komponen pendukung (`yt-dlp` dan `deno`) sudah terpaket otomatis — tidak perlu menginstal dependensi tambahan.
+1. Klik langsung [**Download Kleio v0.1.0 (`Kleio_0.1.0_x64-setup.exe`)**](https://github.com/Kleireez/Kleio/releases/latest/download/Kleio_0.1.0_x64-setup.exe) untuk Windows 10 / 11 64-bit *(atau buka halaman [**GitHub Releases**](https://github.com/Kleireez/Kleio/releases/latest))*.
+2. Jalankan installer dan ikuti langkah hingga selesai. Semua komponen pendukung (`yt-dlp` dan `deno`) sudah terpaket otomatis — tidak perlu menginstal dependensi tambahan.
 
 > **Catatan Windows SmartScreen:** Karena installer ini dirilis secara independen tanpa sertifikat code-signing komersial, Windows mungkin menampilkan peringatan *"Windows protected your PC"* saat pertama kali dijalankan. Klik **More info** lalu pilih **Run anyway**. Setelah terpasang, Kleio berjalan normal tanpa peringatan lagi.
 
