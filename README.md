@@ -4,11 +4,11 @@
   <p><strong>Pemutar musik desktop Windows yang ringan, tenang, dan dilengkapi Dynamic Island.</strong></p>
 
   <p>
-    <a href="https://github.com/Kleireez/Kleio/releases/latest/download/Kleio_0.1.0_x64-setup.exe">
+    <a href="https://github.com/Kleireez/Kleio/releases/latest">
       <img src="https://img.shields.io/badge/Download-Windows%20x64%20(.exe)-6E2639?style=for-the-badge&logo=windows&logoColor=white" alt="Download Kleio untuk Windows x64" />
     </a>
     <a href="https://github.com/Kleireez/Kleio/releases/latest">
-      <img src="https://img.shields.io/badge/Release-v0.1.0-23131A?style=for-the-badge" alt="Versi v0.1.0" />
+      <img src="https://img.shields.io/github/v/release/Kleireez/Kleio?style=for-the-badge&color=23131A&label=Release" alt="Rilis Terbaru Kleio" />
     </a>
   </p>
 </div>
@@ -23,7 +23,7 @@
 
 ## Unduh & Instal
 
-1. Klik langsung [**Download Kleio v0.1.0 (`Kleio_0.1.0_x64-setup.exe`)**](https://github.com/Kleireez/Kleio/releases/latest/download/Kleio_0.1.0_x64-setup.exe) untuk Windows 10 / 11 64-bit *(atau buka halaman [**GitHub Releases**](https://github.com/Kleireez/Kleio/releases/latest))*.
+1. Buka halaman [**GitHub Releases Terbaru**](https://github.com/Kleireez/Kleio/releases/latest) lalu unduh installer Windows 10 / 11 64-bit (`Kleio_*_x64-setup.exe`).
 2. Jalankan installer dan ikuti langkah hingga selesai. Semua komponen pendukung (`yt-dlp` dan `deno`) sudah terpaket otomatis — tidak perlu menginstal dependensi tambahan.
 
 > **Catatan Windows SmartScreen:** Karena installer ini dirilis secara independen tanpa sertifikat code-signing komersial, Windows mungkin menampilkan peringatan *"Windows protected your PC"* saat pertama kali dijalankan. Klik **More info** lalu pilih **Run anyway**. Setelah terpasang, Kleio berjalan normal tanpa peringatan lagi.
