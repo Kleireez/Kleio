@@ -1,4 +1,4 @@
-# Kleio Windows Terminal Installer
+# Kleiyo Windows Terminal Installer
 # Usage:
 #   irm https://raw.githubusercontent.com/Kleireez/Kleio/main/install.ps1 | iex
 # Optional params:
@@ -21,7 +21,7 @@ $Headers = @{
 }
 
 function Write-Step([string]$Msg) {
-    Write-Host "[Kleio] $Msg" -ForegroundColor Cyan
+    Write-Host "[Kleiyo] $Msg" -ForegroundColor Cyan
 }
 
 function Test-TrustedUrl([string]$Url) {
@@ -51,7 +51,7 @@ if ($cleanVer) {
     $apiUrl = "https://api.github.com/repos/$Repo/releases/latest"
 }
 
-Write-Step "Mencari rilis Kleio dari GitHub..."
+Write-Step "Mencari rilis Kleiyo dari GitHub..."
 $release = Invoke-RestMethod -Uri $apiUrl -Headers $Headers -TimeoutSec 15
 $tag = [string]$release.tag_name
 $ver = $tag.TrimStart('v', 'V')
@@ -122,7 +122,7 @@ Assert-FreeSpace $targetDirCheck
 
 $tempExe = Join-Path $env:TEMP "Kleio-setup-$ver-$PID.exe"
 try {
-    Write-Step "Mengunduh Kleio $tag ($($exeAsset.name))..."
+    Write-Step "Mengunduh Kleiyo $tag ($($exeAsset.name))..."
     $prevProgress = $ProgressPreference
     $ProgressPreference = "SilentlyContinue"
     try {
@@ -139,19 +139,19 @@ try {
 
     $running = Get-Process -Name "kleio" -ErrorAction SilentlyContinue
     if ($running) {
-        Write-Step "Menutup Kleio yang sedang berjalan..."
+        Write-Step "Menutup Kleiyo yang sedang berjalan..."
         $running | Stop-Process -Force -ErrorAction SilentlyContinue
         Start-Sleep -Milliseconds 1200
     }
 
-    Write-Step "Memasang Kleio $tag..."
+    Write-Step "Memasang Kleiyo $tag..."
     $installArgs = if ($Dir.Trim()) { "/S /D=$($Dir.Trim().TrimEnd('\'))" } else { "/S" }
     $proc = Start-Process -FilePath $tempExe -ArgumentList $installArgs -Wait -PassThru
     if ($proc.ExitCode -ne 0) {
         throw "Installer berhenti dengan kode keluar $($proc.ExitCode)."
     }
 
-    Write-Host "[Kleio] Berhasil memasang Kleio $tag!" -ForegroundColor Green
+    Write-Host "[Kleiyo] Berhasil memasang Kleiyo $tag!" -ForegroundColor Green
 
     if (-not $NoLaunch) {
         $candidates = @()
@@ -167,7 +167,7 @@ try {
 
         $exePath = $candidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
         if ($exePath) {
-            Write-Step "Membuka Kleio..."
+            Write-Step "Membuka Kleiyo..."
             Start-Process -FilePath $exePath -WorkingDirectory (Split-Path -Parent $exePath)
         }
     }
