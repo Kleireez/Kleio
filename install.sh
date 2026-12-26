@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Kleio Linux Terminal Installer
+# Kleiyo Linux Terminal Installer
 # Usage:
 #   curl -fsSL https://raw.githubusercontent.com/Kleireez/Kleio/main/install.sh | bash
 # Optional flags:
@@ -27,15 +27,15 @@ while [ "$#" -gt 0 ]; do
       exit 0
       ;;
     *)
-      echo "[Kleio] Argumen tidak dikenal: $1" >&2
+      echo "[Kleiyo] Argumen tidak dikenal: $1" >&2
       exit 1
       ;;
   esac
 done
 
-step() { printf '\033[36m[Kleio]\033[0m %s\n' "$1"; }
-ok() { printf '\033[32m[Kleio]\033[0m %s\n' "$1"; }
-die() { printf '\033[31m[Kleio]\033[0m %s\n' "$1" >&2; exit 1; }
+step() { printf '\033[36m[Kleiyo]\033[0m %s\n' "$1"; }
+ok() { printf '\033[32m[Kleiyo]\033[0m %s\n' "$1"; }
+die() { printf '\033[31m[Kleiyo]\033[0m %s\n' "$1" >&2; exit 1; }
 
 [ "$(uname -s)" = "Linux" ] || die "Skrip ini hanya untuk Linux. Di Windows gunakan install.ps1."
 ARCH="$(uname -m)"
@@ -91,7 +91,7 @@ else
   API_URL="https://api.github.com/repos/${REPO}/releases/latest"
 fi
 
-step "Mencari rilis Kleio dari GitHub..."
+step "Mencari rilis Kleiyo dari GitHub..."
 RELEASE_JSON="$(curl -fsSL --proto '=https' --tlsv1.2 --connect-timeout 15 \
   -H "Accept: application/vnd.github+json" \
   -H "User-Agent: Kleio-Installer/1.0" \
@@ -152,7 +152,7 @@ check_free_space "$TMP_DIR"
 [ "$METHOD" = "appimage" ] && check_free_space "$INSTALL_DIR"
 
 TMP_FILE="${TMP_DIR}/${ASSET_NAME}"
-step "Mengunduh Kleio ${TAG} (${ASSET_NAME})..."
+step "Mengunduh Kleiyo ${TAG} (${ASSET_NAME})..."
 curl -fL --proto '=https' --tlsv1.2 --connect-timeout 15 --max-time 300 \
   -H "User-Agent: Kleio-Installer/1.0" \
   -o "$TMP_FILE" "$DOWNLOAD_URL"
@@ -165,9 +165,9 @@ if [ "$METHOD" = "deb" ]; then
   command -v apt-get >/dev/null 2>&1 || die "Perintah 'apt-get' tidak ditemukan. Gunakan --method appimage."
   step "Memasang paket .deb (memerlukan sudo)..."
   sudo apt-get install -y "$TMP_FILE"
-  ok "Berhasil memasang Kleio ${TAG} (.deb)!"
+  ok "Berhasil memasang Kleiyo ${TAG} (.deb)!"
   if [ "$NO_LAUNCH" -eq 0 ] && command -v kleio >/dev/null 2>&1; then
-    step "Membuka Kleio..."
+    step "Membuka Kleiyo..."
     nohup kleio >/dev/null 2>&1 &
   fi
   exit 0
@@ -178,7 +178,7 @@ TARGET_APPIMAGE="${INSTALL_DIR}/kleio.AppImage"
 TARGET_LINK="${INSTALL_DIR}/kleio"
 
 if pgrep -x kleio >/dev/null 2>&1; then
-  step "Menutup Kleio yang sedang berjalan..."
+  step "Menutup Kleiyo yang sedang berjalan..."
   pkill -x kleio || true
   sleep 1
 fi
@@ -195,7 +195,7 @@ mkdir -p "$DESKTOP_DIR"
 cat > "${DESKTOP_DIR}/kleio.desktop" <<EOF
 [Desktop Entry]
 Type=Application
-Name=Kleio
+Name=Kleiyo
 Comment=Pemutar musik desktop ringan dengan Dynamic Island
 Exec=${TARGET_APPIMAGE}
 Icon=audio-x-generic
@@ -204,13 +204,13 @@ StartupWMClass=kleio
 Terminal=false
 EOF
 
-ok "Berhasil memasang Kleio ${TAG}!"
+ok "Berhasil memasang Kleiyo ${TAG}!"
 case ":${PATH}:" in
   *":${INSTALL_DIR}:"*) ;;
   *) step "Tips: tambahkan ${INSTALL_DIR} ke PATH agar perintah 'kleio' bisa dipanggil dari mana saja." ;;
 esac
 
 if [ "$NO_LAUNCH" -eq 0 ]; then
-  step "Membuka Kleio..."
+  step "Membuka Kleiyo..."
   nohup "$TARGET_APPIMAGE" >/dev/null 2>&1 &
 fi
